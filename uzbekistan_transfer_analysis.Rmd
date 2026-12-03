@@ -78,7 +78,17 @@ install_if_missing <- function(pkgs) {
   }
   try(install.packages(missing, repos = repos), silent = FALSE)
   still <- missing[vapply(missing, is_missing, logical(1))]
-  if (length(still) > 0) install.packages(still, repos = "https://cloud.r-project.org")
+  if (length(still) > 0) try(install.packages(still, repos = "https://cloud.r-project.org"), silent = FALSE)
+  still <- missing[vapply(missing, is_missing, logical(1))]
+  # Fallback for packages missing from the CRAN index (vip was archived on CRAN in Dec 2025):
+  # install the released CRAN source from the read-only GitHub mirror of CRAN (github.com/cran)
+  gh_fallback <- c(vip = "https://github.com/cran/vip/archive/refs/tags/0.4.6.tar.gz")
+  for (p in intersect(still, names(gh_fallback))) {
+    deps <- c("foreach", "yardstick", "tibble", "ggplot2")
+    deps <- deps[vapply(deps, is_missing, logical(1))]
+    if (length(deps) > 0) install.packages(deps, repos = repos)
+    try(install.packages(gh_fallback[[p]], repos = NULL, type = "source"), silent = FALSE)
+  }
   still <- missing[vapply(missing, is_missing, logical(1))]
   if (length(still) > 0) stop("Could not install: ", paste(still, collapse = ", "))
   invisible(missing)
