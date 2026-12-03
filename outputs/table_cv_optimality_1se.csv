@@ -1,0 +1,5 @@
+model,n_candidates,theta_min,cv_logloss_min,se_at_min,one_se_ceiling,n_within_1se,theta_star,cv_logloss_theta_star,cv_auc_theta_star
+M1a: Logit (glm),1,(no tuning parameter),0.4158437464033041,0.006029856980238518,NA,NA,(no tuning parameter),0.4158437464033041,0.8459008267984274
+M1b: LASSO logit (glmnet),30,penalty = 0.00213,0.4153660085021699,0.005456820370142021,0.4208228288723119,18,penalty = 0.0113,0.41994267197523794,0.844980921944884
+M2: Pruned CART (rpart),25,cost_complexity = 0.00422,0.44541954974439435,0.004717441915306316,0.45013699165970067,2,cost_complexity = 0.00562,0.44713840912236164,0.8098491919910695
+M3: Tuned XGBoost (transferred),80,"tree_depth = 1, learn_rate = 0.2, mtry = 8, min_n = 10",0.4063474950401882,0.006518623720080882,0.4128661187602691,40,"tree_depth = 1, learn_rate = 0.05, mtry = 8, min_n = 40",0.41037407426340755,0.8521600497453273
