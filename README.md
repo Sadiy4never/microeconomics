@@ -6,7 +6,7 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME/blob/main/Uzbekistan_Econometrics_ML_PS2.ipynb)
 
-> Replace `Sadiy4never` in the badge link above with your own repository path after you push.
+> Replace `Sadiy4never/microeconomics` in the badge link above with your own repository path after you push.
 
 ---
 
